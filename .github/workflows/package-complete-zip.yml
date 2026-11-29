@@ -1,0 +1,25 @@
+name: Empacotar Lima Virtual Cursos completo
+on:
+  push:
+    branches:
+      - portfoliolimavirtual
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout versão publicada
+        uses: actions/checkout@v4
+      - name: Gerar ZIP completo do repositório
+        run: |
+          git archive --format=zip --prefix=Lima_Virtual_Cursos_Corrigido/ HEAD -o Lima_Virtual_Cursos_Corrigido.zip
+          unzip -t Lima_Virtual_Cursos_Corrigido.zip
+      - name: Disponibilizar pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lima-Virtual-Cursos-Corrigido-Completo
+          path: Lima_Virtual_Cursos_Corrigido.zip
+          if-no-files-found: error
+          retention-days: 30
