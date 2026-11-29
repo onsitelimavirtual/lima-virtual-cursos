@@ -1,0 +1,22 @@
+IMPLEMENTACAO DE LOGIN GOOGLE
+Curso: Programação Assistida por IA — 100h
+Repositório: onsitelimavirtual/lima-virtual-cursos
+Branch: portfoliolimavirtual
+
+Implementado no HTML do curso:
+- Botão Entrar com Google no diálogo de acesso/matrícula.
+- Supabase Auth signInWithOAuth provider google.
+- Redirecionamento dinâmico para location.origin + location.pathname (página atual).
+- prompt select_account para permitir selecionar conta.
+- Mensagem de erro e reativação do botão em caso de falha.
+
+A alteração foi publicada no repositório GitHub na branch portfoliolimavirtual.
+Commit: fab90ab63b4b106cb10db4d967d55cb6a5ade4d7
+
+Configuração externa ainda necessária para OAuth funcionar:
+- Google provider ativo no Supabase Auth com Client ID e Client Secret válidos.
+- Redirect URL do curso autorizada no Supabase Authentication > URL Configuration.
+- Callback OAuth do Supabase cadastrado no Google Cloud:
+  https://piagfpnjiwpngbikkkfp.supabase.co/auth/v1/callback
+
+O botão inicia a autenticação; a autorização de acesso ao conteúdo continua dependendo da matrícula ativa/completa.
