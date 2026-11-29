@@ -141,7 +141,7 @@ function adminView(){if(!user||!admin)return navigate(current,'painel');view(`<h
 function eligible(){return curriculum.every((_,i)=>state.done[i])}
 function download(name,content,mime){let u=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function api(path,method='GET',body,token){const headers={apikey:config.key,'Content-Type':'application/json'};const jwt=token&&token!==config.key?token:(session?.access_token||'');if(jwt)headers.Authorization='Bearer '+jwt;let r=await fetch(config.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});let j=await r.json().catch(()=>null);if(!r.ok)throw Error(j?.message||j?.error_description||j?.msg||j?.error||'Falha de conexão');return j}
-const IAE_OFFICIAL_URL='https://onsitelimavirtual.github.io/lima-virtual-cursos/profissional.html';
+const IAE_OFFICIAL_URL='https://onsitelimavirtual.github.io/Curso_IA_Estendida/profissional.html';
 const rpc=(name,body={})=>api('/rest/v1/rpc/'+name,'POST',body);
 async function cloudInit(){
   courseAccess=await rpc('iae_my_access').catch(()=>({active:false,reason:'access_check_failed'}));
