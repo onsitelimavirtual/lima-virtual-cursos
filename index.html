@@ -3,44 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101c36">
-<meta name="description" content="Lima Virtual Cursos — portal de formação, tecnologia e aprendizagem com inteligência artificial.">
-<title>Lima Virtual Cursos | Portal de Formação</title>
+<meta name="theme-color" content="#092039">
+<meta name="description" content="Lima Virtual Cursos — formação prática em inteligência artificial, tecnologia e programação assistida por IA.">
+<title>Lima Virtual Cursos | Aprenda. Crie. Transforme.</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1224;--panel:#131e35;--line:#263754;--text:#eef4ff;--muted:#a8b7d1;--accent:#65d6c4;--blue:#79aaff}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#1c3155 0,transparent 42%),var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.top{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff14}.brand{font-weight:800;letter-spacing:.2px;font-size:1.15rem}.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}nav a:hover,.link:hover{color:var(--accent)}.hero{padding:76px 0 50px;max-width:780px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.03;letter-spacing:-2px;margin:16px 0}.hero p{font-size:1.15rem;color:var(--muted);max-width:670px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;padding:12px 18px;border-radius:12px;font-weight:700;background:var(--accent);color:#09201d}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.section{padding:30px 0 60px}.section h2{font-size:1.8rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{border:1px solid var(--line);background:linear-gradient(160deg,#172540,#111a2e);border-radius:20px;padding:24px;display:flex;flex-direction:column;min-height:250px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#65d6c477}.icon{font-size:1.8rem}.card h3{margin:12px 0 6px;font-size:1.25rem}.card p{color:var(--muted);margin:0 0 20px}.link{margin-top:auto;color:var(--accent);font-weight:700}.tag{display:inline-block;font-size:.72rem;color:var(--blue);border:1px solid #79aaff55;border-radius:99px;padding:3px 9px;margin-bottom:6px;width:max-content}.notice{border:1px solid #65d6c444;background:#65d6c40c;padding:20px;border-radius:16px;color:var(--muted)}footer{border-top:1px solid #ffffff14;padding:26px 0 38px;color:var(--muted);font-size:.88rem}footer strong{color:var(--text)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:54px}}@media(max-width:540px){.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}.card{min-height:unset}}
+:root{color-scheme:dark;--navy:#071a2d;--navy2:#0d2b46;--panel:#102a43;--line:#ffffff28;--text:#f5f8ff;--muted:#c2d4e2;--teal:#35d9d6;--gold:#e6b957;--ink:#112b43}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#071a2d;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}a,button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}.wrap{width:min(1180px,calc(100% - 60px));margin:auto}
+.hero-shell{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 90%,#124767 0,transparent 45%),linear-gradient(115deg,#06182b 0%,#0b2944 58%,#103a55 100%);isolation:isolate}
+.hero-shell:before{content:"";position:absolute;z-index:-1;width:850px;height:850px;border:1px solid #ffffff10;border-radius:50%;left:-290px;top:-570px;box-shadow:0 0 0 70px #ffffff06,0 0 0 145px #ffffff05,0 0 0 220px #ffffff04}
+.hero-shell:after{content:"";position:absolute;z-index:-1;width:600px;height:600px;border:1px solid #ffffff0b;border-radius:50%;right:-240px;bottom:-310px;box-shadow:0 0 0 60px #ffffff05,0 0 0 125px #ffffff04}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0 18px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-mark{width:74px;height:64px;flex:0 0 auto}.brand strong{display:block;font-size:clamp(19px,3vw,27px);line-height:1.12;letter-spacing:-.04em}.brand small{display:block;margin-top:7px;color:#b9d1e2;font-size:10px;font-weight:850;letter-spacing:.14em;white-space:nowrap}
+nav{display:flex;gap:18px;align-items:center;color:#d9e7f1;font-weight:700}nav a{padding:8px 12px;border-radius:10px}nav a:hover{background:#ffffff12;color:#fff}
+.hero{position:relative;z-index:1;padding:88px 0 62px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:14px;color:#a9e9e4;font-size:clamp(11px,1.5vw,15px);font-weight:900;letter-spacing:.17em}.eyebrow:before{content:"";width:42px;height:4px;background:linear-gradient(90deg,#f0cf82,#d8a64c);flex:0 0 auto}
+.hero h1{font-size:clamp(43px,6.3vw,82px);line-height:1.02;letter-spacing:-.065em;margin:24px 0 22px;max-width:800px}.hero h1 span{background:linear-gradient(90deg,#f5f9ff 0%,#a5e8e5 52%,#f0d18a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.1vw,24px);line-height:1.65;color:#c6d8e6;max-width:710px;margin:0}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:17px 25px;border-radius:17px;font-weight:850;font-size:clamp(15px,1.8vw,21px);border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(135deg,#f0ce7f,#d5a349);color:#10263c;box-shadow:0 10px 30px #d7ad5b26}.btn.secondary{background:#ffffff08;border-color:#ffffff42;color:#fff}
+.hero-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:390px}.hero-visual:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #28d8e32b;border-radius:50%;box-shadow:0 0 0 35px #28d8e30b,0 0 0 75px #28d8e306}.hero-logo{position:relative;width:min(100%,470px);height:auto;filter:drop-shadow(0 20px 36px #0007)}
+.section{padding:66px 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}.kicker{color:#4ecfc9;font-size:12px;font-weight:900;letter-spacing:.16em}.section h2{font-size:clamp(29px,4vw,45px);line-height:1.12;letter-spacing:-.045em;margin:8px 0;color:#f4f8ff}.sub{color:#aebfd4;margin:0;max-width:470px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid #ffffff20;background:linear-gradient(155deg,#142d49,#0d2037);border-radius:22px;padding:25px;display:flex;flex-direction:column;min-height:265px;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#55d7d27a;box-shadow:0 20px 45px #0002}.icon{font-size:30px}.card h3{margin:12px 0 8px;font-size:23px;line-height:1.2;letter-spacing:-.03em}.card p{color:#b6c8d9;margin:0 0 20px}.link{margin-top:auto;color:#79e3dc;font-weight:850}.link:hover{color:#f1ce80}.tag{display:inline-block;font-size:11px;color:#b7e9e6;border:1px solid #35d9d644;background:#35d9d610;border-radius:99px;padding:4px 10px;margin:10px 0 0;width:max-content}
+.notice{border:1px solid #35d9d644;background:#35d9d60b;padding:23px;border-radius:18px;color:#c0d0df}footer{border-top:1px solid #ffffff16;background:#061629;padding:28px 0 38px;color:#a9bdce;font-size:14px}footer strong{color:#fff}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0 35px;gap:16px}.hero-visual{min-height:300px}.hero-logo{width:min(82%,420px)}.hero-visual:before{width:250px;height:250px}.section-heading{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}.top{padding:20px 0 14px;gap:10px}.brand{gap:10px}.brand-mark{width:58px;height:52px}.brand strong{font-size:19px}.brand small{font-size:8px;letter-spacing:.1em}.top nav{font-size:13px;gap:0}.top nav a{padding:8px 7px}.hero{padding:70px 0 12px;gap:14px}.eyebrow{font-size:11px;letter-spacing:.13em;gap:10px}.eyebrow:before{width:30px;height:3px}.hero h1{font-size:clamp(40px,11vw,55px);margin:22px 0 18px;letter-spacing:-.065em}.hero p{font-size:17px;line-height:1.65}.actions{gap:10px;margin-top:27px}.btn{padding:16px 17px;border-radius:16px;font-size:16px;flex:1 1 auto}.hero-visual{min-height:275px;margin-top:6px}.hero-logo{width:min(100%,350px)}.hero-visual:before{width:220px;height:220px}.section{padding:43px 0}.grid{grid-template-columns:1fr;gap:13px}.card{min-height:unset;padding:22px}.section h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="wrap top">
-<a class="brand" href="./" aria-label="Lima Virtual Cursos, página inicial">LIMA VIRTUAL <span>CURSOS</span></a>
-<nav aria-label="Navegação principal"><a href="#cursos">Cursos</a><a href="#ambientes">Ambientes</a><a href="#sobre">Sobre</a></nav>
+<header class="hero-shell">
+<div class="wrap top">
+<a class="brand" href="./" aria-label="Lima Virtual Cursos, página inicial">
+<span class="brand-mark"><svg viewBox="0 0 220 180" role="img" aria-label="Livro digital Lima Virtual com circuitos e seta de evolução" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe19a"/><stop offset=".55" stop-color="#d9a84c"/><stop offset="1" stop-color="#8e5d1b"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ff5f0"/><stop offset="1" stop-color="#0877c8"/></linearGradient></defs>
+<circle cx="110" cy="83" r="67" fill="#061a2d" stroke="#11d8e6" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="110" cy="83" r="53" fill="none" stroke="#25dbe7" stroke-opacity=".22" stroke-width="2"/>
+<path d="M110 143C88 117 54 112 29 119l12 31c26-3 49 1 69 14 20-13 43-17 69-14l12-31c-25-7-59-2-81 24Z" fill="url(#g)" stroke="#ffe19a" stroke-width="2"/>
+<path d="M110 143V119C85 101 61 96 38 101l9 33c23-2 43 1 63 9Zm0 0V119c25-18 49-23 72-18l-9 33c-23-2-43 1-63 9Z" fill="#082d4b" stroke="url(#c)" stroke-width="3"/>
+<path d="M47 104c22-3 42 3 63 18 21-15 41-21 63-18" fill="none" stroke="#e7c46e" stroke-width="4"/>
+<g fill="none" stroke="url(#c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 77V56l20-13h24l15 14h19v22l-18 12H94L66 77Z"/><path d="M110 43V26m15 31 17-14m-48 0-12-15m-16 49 17 12m46-5 16 12"/></g>
+<g fill="#16e4e8" stroke="#b9fbff" stroke-width="1.5"><circle cx="66" cy="77" r="5"/><circle cx="86" cy="43" r="5"/><circle cx="110" cy="26" r="5"/><circle cx="144" cy="57" r="5"/><circle cx="126" cy="91" r="5"/></g>
+<path d="M132 121c17-25 35-41 58-50l-8 24 21-2-12 27-9-18c-18 7-32 15-45 27Z" fill="url(#g)" stroke="#ffe19a" stroke-width="2" stroke-linejoin="round"/>
+</svg></span>
+<span><strong>Lima Virtual Cursos</strong><small>TECNOLOGIA · CONHECIMENTO · EVOLUÇÃO</small></span>
+</a>
+<nav aria-label="Navegação principal"><a href="#cursos">Cursos</a></nav>
+</div>
+<section class="wrap hero">
+<div>
+<div class="eyebrow">Plataforma de formação digital</div>
+<h1>Aprenda. Crie.<br><span>Transforme ideias.</span></h1>
+<p>Formação prática para desenvolver competências, explorar a inteligência artificial e construir soluções digitais com propósito.</p>
+<div class="actions"><a class="btn primary" href="#cursos">Explorar cursos <span aria-hidden="true">↘</span></a><a class="btn secondary" href="mailto:onsite.limavirtual@gmail.com?subject=Atendimento%20Lima%20Virtual%20Cursos">Fale conosco</a></div>
+</div>
+<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 220 180" class="hero-logo" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe19a"/><stop offset=".55" stop-color="#d9a84c"/><stop offset="1" stop-color="#8e5d1b"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ff5f0"/><stop offset="1" stop-color="#0877c8"/></linearGradient></defs>
+<circle cx="110" cy="83" r="67" fill="#061a2d" stroke="#11d8e6" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="110" cy="83" r="53" fill="none" stroke="#25dbe7" stroke-opacity=".22" stroke-width="2"/>
+<path d="M110 143C88 117 54 112 29 119l12 31c26-3 49 1 69 14 20-13 43-17 69-14l12-31c-25-7-59-2-81 24Z" fill="url(#g)" stroke="#ffe19a" stroke-width="2"/>
+<path d="M110 143V119C85 101 61 96 38 101l9 33c23-2 43 1 63 9Zm0 0V119c25-18 49-23 72-18l-9 33c-23-2-43 1-63 9Z" fill="#082d4b" stroke="url(#c)" stroke-width="3"/>
+<path d="M47 104c22-3 42 3 63 18 21-15 41-21 63-18" fill="none" stroke="#e7c46e" stroke-width="4"/>
+<g fill="none" stroke="url(#c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 77V56l20-13h24l15 14h19v22l-18 12H94L66 77Z"/><path d="M110 43V26m15 31 17-14m-48 0-12-15m-16 49 17 12m46-5 16 12"/></g>
+<g fill="#16e4e8" stroke="#b9fbff" stroke-width="1.5"><circle cx="66" cy="77" r="5"/><circle cx="86" cy="43" r="5"/><circle cx="110" cy="26" r="5"/><circle cx="144" cy="57" r="5"/><circle cx="126" cy="91" r="5"/></g>
+<path d="M132 121c17-25 35-41 58-50l-8 24 21-2-12 27-9-18c-18 7-32 15-45 27Z" fill="url(#g)" stroke="#ffe19a" stroke-width="2" stroke-linejoin="round"/>
+</svg></div>
+</section>
 </header>
 <main>
-<section class="wrap hero">
-<div class="eyebrow">Portal de formação e tecnologia</div>
-<h1>Aprenda. Crie.<br><span style="color:var(--accent)">Transforme.</span></h1>
-<p>Um espaço de aprendizagem da Lima Virtual para desenvolver competências, explorar tecnologias e transformar ideias em projetos práticos.</p>
-<div class="actions"><a class="btn" href="#cursos">Explorar cursos</a><a class="btn secondary" href="#sobre">Conheça a plataforma</a></div>
-</section>
 <section class="wrap section" id="cursos">
-<h2>Formações em destaque</h2><p class="sub">Escolha uma formação para acessar seu ambiente específico.</p>
+<div class="section-heading"><div><div class="kicker">CATÁLOGO DE FORMAÇÃO</div><h2>Escolha sua próxima<br>jornada de aprendizagem</h2></div><p class="sub">Do uso estratégico da inteligência artificial à construção de aplicações: cada curso tem sua própria trilha e ambiente de estudo.</p></div>
 <div class="grid">
 <article class="card"><div class="icon" aria-hidden="true">🤖</div><span class="tag">Tecnologia e IA</span><h3>IA Estendida — Profissional</h3><p>Formação e ambiente de aprendizagem voltados ao uso profissional da inteligência artificial.</p><a class="link" href="./profissional.html">Acessar curso →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🧪</div><span class="tag">Prática guiada</span><h3>Laboratório Virtual</h3><p>Explore atividades e práticas em um ambiente dedicado ao desenvolvimento.</p><a class="link" href="./laboratorio-virtual.html">Entrar no laboratório →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">✍️</div><span class="tag">Escrita e prompts</span><h3>Write and Back Lab</h3><p>Pratique a criação e o aprimoramento de prompts com apoio de recursos educacionais.</p><a class="link" href="./write-and-back-lab.html">Abrir laboratório →</a></article>
-</div>
-</section>
-<section class="wrap section" id="ambientes">
-<h2>Outros ambientes</h2><p class="sub">Recursos complementares da plataforma.</p>
-<div class="grid">
-<article class="card"><div class="icon" aria-hidden="true">🧒</div><h3>Pequenos Criadores</h3><p>Ambiente de aprendizagem dedicado ao público infantil.</p><a class="link" href="./kids.html">Acessar Kids →</a></article>
-<article class="card"><div class="icon" aria-hidden="true">📚</div><h3>Apostila digital</h3><p>Consulte o material de apoio e os conteúdos de estudo.</p><a class="link" href="./apostila-aplicativo.html">Abrir apostila →</a></article>
-<article class="card"><div class="icon" aria-hidden="true">🎓</div><h3>Certificados</h3><p>Consulte a página de verificação de certificados emitidos.</p><a class="link" href="./verificar-certificado.html">Verificar certificado →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🧒</div><span class="tag">Criatividade e aprendizagem</span><h3>Pequenos Criadores</h3><p>Ambiente de aprendizagem dedicado ao público infantil.</p><a class="link" href="./kids.html">Acessar Kids →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">📚</div><span class="tag">Material de apoio</span><h3>Apostila digital</h3><p>Consulte o material de apoio e os conteúdos de estudo.</p><a class="link" href="./apostila-aplicativo.html">Abrir apostila →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🎓</div><span class="tag">Certificação</span><h3>Certificados</h3><p>Consulte a página de verificação de certificados emitidos.</p><a class="link" href="./verificar-certificado.html">Verificar certificado →</a></article>
 </div>
 </section>
 <section class="wrap section" id="sobre">
-<h2>Sobre a Lima Virtual Cursos</h2><div class="notice">A Lima Virtual Cursos reúne formações e experiências digitais desenvolvidas para apoiar a aprendizagem e a criação de soluções tecnológicas. Esta página é o portal principal; cada curso abre em seu próprio ambiente.</div>
+<div class="kicker">LIMA VIRTUAL</div><h2>Conhecimento que se transforma em prática</h2><div class="notice">A Lima Virtual Cursos reúne formações e experiências digitais desenvolvidas para apoiar a aprendizagem e a criação de soluções tecnológicas. Esta página é o portal principal; cada curso abre em seu próprio ambiente.</div>
 </section>
 </main>
 <footer><div class="wrap"><strong>Lima Virtual Cursos</strong><br>Conteúdo e soluções educacionais por Nailson Rodrigues de Lima.<br>© Lima Virtual. Todos os direitos reservados.</div></footer>
