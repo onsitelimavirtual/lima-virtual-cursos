@@ -1,0 +1,22 @@
+LIMA VIRTUAL CURSOS — PORTAL DE FORMAÇÃO
+Versão inicial do catálogo independente de cursos.
+
+ESTRUTURA
+- index.html: página principal Lima Virtual Cursos
+- assets/Lima_Virtual_Cursos_Logomarca.png: logomarca PNG
+- cursos/Inteligencia_Artificial_Estendida_V5.9.html: curso Inteligência Artificial Estendida
+- cursos/Programacao_Assistida_por_IA_100h.html: curso Programação Assistida por IA
+
+COMO TESTAR
+1. Extraia o ZIP preservando as pastas.
+2. Abra index.html em um navegador.
+3. Clique em “Acessar curso” para abrir cada curso independente.
+4. Clique em “Inscrição” para abrir o formulário de pré-cadastro.
+5. O envio prepara um e-mail para onsite.limavirtual@gmail.com; o usuário precisa confirmar o envio no aplicativo de e-mail.
+
+IMPORTANTE
+- O portal não confirma matrícula nem processa pagamentos.
+- Os botões de inscrição funcionam como solicitação de interesse por e-mail.
+- Para automatizar matrícula, pagamento, emissão de acesso e confirmação, será necessário integrar os links de checkout ou um backend de inscrição.
+- Para publicar no GitHub Pages, envie o conteúdo desta pasta para a raiz da branch de publicação. O arquivo index.html será a página inicial.
+- Os dois cursos são arquivos independentes e não estão incorporados um ao outro.
