@@ -30,7 +30,3 @@ A validação estática de sintaxe JavaScript foi concluída. Ainda é necessár
 - Verificação de licença, progresso e certificação com contas de teste.
 
 A V5.9 não altera banco de dados, Edge Functions, políticas RLS, templates de e-mail nem configuração do provedor Google.
-
-
-## Correção emergencial V5.9
-Corrigida a função de geração PKCE que chamava a si própria recursivamente, causando `Maximum call stack size exceeded`. A função agora gera verifier aleatório e challenge SHA-256 usando Web Crypto.

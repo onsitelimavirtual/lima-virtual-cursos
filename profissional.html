@@ -162,17 +162,7 @@ async function cloudInit(){
   notify(msg,syncIssue?'danger':'success');
 }
 async function makePkce(){
- if(!globalThis.crypto?.getRandomValues||!globalThis.crypto?.subtle?.digest){
-  throw new Error('Este navegador não oferece suporte à geração segura de códigos PKCE.');
- }
- const bytes=new Uint8Array(32);
- globalThis.crypto.getRandomValues(bytes);
- const verifier=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
- const digest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
- const hashBytes=new Uint8Array(digest);
- let binary='';
- for(const byte of hashBytes)binary+=String.fromCharCode(byte);
- const challenge=btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const {verifier,challenge}=await makePkce();
  return {verifier,challenge};
 }
 function authPendingKey(flow){return 'iae2_auth_pending_'+flow}
@@ -190,26 +180,8 @@ async function login(mode){
    const pkce=await makePkce();
    sessionStorage.setItem(authPendingKey('signup'),JSON.stringify({verifier:pkce.verifier,created:Date.now(),redirectTo:IAE_OFFICIAL_URL}));
    const d=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(IAE_OFFICIAL_URL),'POST',{email,password,data:{full_name:fullName},code_challenge:pkce.challenge,code_challenge_method:'s256'});
-   // Supabase pode devolver a sessão diretamente (confirmação desativada)
-   // ou apenas o usuário (confirmação de e-mail ativada).
-   const authSession=d?.session||d;
-   if(authSession?.access_token&&authSession?.user){
-    session={...authSession,user:authSession.user};
-    user=authSession.user;
-    sessionStorage.setItem('iae2_session',JSON.stringify(session));
-    sessionStorage.removeItem(authPendingKey('signup'));
-    $('authMsg').textContent='Conta criada com sucesso. Acesso autenticado iniciado.';
-    try{await cloudInit();}
-    catch(syncError){
-     console.error('Conta criada, mas houve falha ao carregar os dados do curso:',syncError);
-     $('authMsg').textContent='Sua conta foi criada e autenticada, mas não foi possível carregar todos os dados do curso agora. Tente atualizar a página.';
-     notify('Conta autenticada; houve uma falha temporária ao carregar os dados do curso.','danger');
-    }
-    $('authDialog').close();
-    return;
-   }
-   // Sem access_token não há sessão: não afirmar que o aluno já está conectado.
-   $('authMsg').textContent='Solicitação de cadastro recebida. Se a confirmação de e-mail estiver ativada, será necessário confirmar o endereço antes de entrar. Se ela estiver desativada e o acesso não iniciar, confira se este e-mail já possui cadastro.';
+   if(d?.access_token&&d?.user){session={...d,user:d.user};user=d.user;sessionStorage.setItem('iae2_session',JSON.stringify(session));sessionStorage.removeItem(authPendingKey('signup'));await cloudInit();$('authDialog').close();return}
+   $('authMsg').textContent='Cadastro recebido. Confira sua caixa de entrada e confirme o e-mail pelo link enviado. Depois, volte a este endereço para concluir a ativação.';
    return;
   }
   if(password.length<1)throw Error('Informe sua senha.');
