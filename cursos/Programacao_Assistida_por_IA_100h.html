@@ -134,7 +134,7 @@ button:active{transform:translateY(1px)}
 <body>
 <header class="top">
   <div class="brand"><div class="logo" aria-label="Lima Virtual">LV<span>✦</span></div><div><h1>Programação Assistida por IA</h1><p>FORMAÇÃO PROFISSIONAL · IA ESTENDIDA · LIMA VIRTUAL</p></div></div>
-  <div class="top-right"><span id="welcome">Área do estudante</span><button class="secondary" onclick="editStudent()">Meu perfil</button></div>
+  <div class="top-right"><span id="welcome">Área do estudante</span><button class="secondary" onclick="editStudent()">Meu perfil</button><button class="secondary" id="lvc-google-logout" type="button" hidden>Sair da conta</button></div>
 </header>
 <div class="layout">
 <aside aria-label="Navegação do curso">
@@ -442,6 +442,8 @@ function enableDemoMode(){
 };
 async function init(){try{addGoogleLoginButton();let validLicense=false;try{validLicense=await LVCPlatform.canAccess(COURSE);}catch(_){validLicense=false;}if(!validLicense){enableDemoMode();status('Modo demonstração: módulo 1 e funções básicas liberados.');return;}await LVCPlatform.showCourseGuard(COURSE);const user=await LVCPlatform.getUser();if(!user){enableDemoMode();status('Modo demonstração: entre com a conta vinculada à licença para liberar o curso completo.');return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas matrícula ainda pendente. O curso continua disponível nesta transição; progresso remoto será ativado após a liberação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
 function addGoogleLoginButton(){
+ const logout=document.getElementById('lvc-google-logout');
+ if(logout&&logout.dataset.lvcBound!=='1'){logout.dataset.lvcBound='1';logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Saindo…';try{const client=LVCPlatform.getClient();const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;location.replace('https://onsitelimavirtual.github.io/lima-virtual-cursos/cursos/Programacao_Assistida_por_IA_100h.html');}catch(e){logout.disabled=false;logout.textContent='Sair da conta';status('Não foi possível sair da conta: '+(e.message||'tente novamente.'),true);}});}
  const btn=document.getElementById('lvc-google-login');
  if(!btn)return;
  if(btn.dataset.lvcBound==='1')return;
@@ -454,7 +456,7 @@ function addGoogleLoginButton(){
    if(error)throw error;
   }catch(e){btn.disabled=false;btn.textContent='Entrar / conectar com Google';status('Não foi possível iniciar o login Google: '+(e.message||'verifique a configuração OAuth.'),true);}
  });
- try{LVCPlatform.getUser().then(user=>{if(user){btn.textContent='Conta conectada';btn.disabled=true;}}).catch(()=>{});}catch(e){}
+ try{LVCPlatform.getUser().then(user=>{if(user){btn.textContent='Conta conectada';btn.disabled=true;if(logout)logout.hidden=false;}else if(logout)logout.hidden=true;}).catch(()=>{if(logout)logout.hidden=true;});}catch(e){if(logout)logout.hidden=true;}
 }
  // The existing preview remains intact. Official issuance is a separate reviewed request.
  const oldRenderCertificate=renderCertificate;renderCertificate=function(){oldRenderCertificate();const box=document.getElementById('certificatePreview');if(!box||box.classList.contains('hidden'))return;let b=document.getElementById('lvcOfficialCertRequest');if(!b){b=document.createElement('button');b.id='lvcOfficialCertRequest';b.className='btn';b.type='button';b.textContent='Solicitar emissão oficial';box.appendChild(b);const m=document.createElement('p');m.id='lvcOfficialCertStatus';m.setAttribute('role','status');m.className='muted small';box.appendChild(m);b.addEventListener('click',async()=>{try{const user=await LVCPlatform.getUser();if(!user)throw Error('Entre no portal e use a mesma conta do curso.');const name=document.getElementById('certName').value.trim()||state.name;if(!name)throw Error('Informe seu nome completo.');m.textContent='Enviando solicitação...';await LVCPlatform.saveProgress(COURSE,state,pct());const r=await LVCPlatform.requestCertificate(COURSE,name);m.textContent='Solicitação registrada para análise pedagógica. Protocolo: '+r.id+'. A emissão depende de validação administrativa.';b.disabled=true;}catch(e){m.textContent='Não foi possível solicitar: '+(e.message||'verifique matrícula e progresso sincronizado.');}});}};
