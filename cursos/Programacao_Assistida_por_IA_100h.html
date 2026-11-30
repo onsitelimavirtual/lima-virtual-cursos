@@ -157,7 +157,7 @@ button:active{transform:translateY(1px)}
     <h2>Programação Assistida por IA</h2>
     <div class="hero-subtitle">Da ideia ao aplicativo funcional.</div>
     <p>Aprenda lógica, programação web e desenvolvimento assistido por inteligência artificial. Ao longo do curso, você construirá um aplicativo autoral, compreenderá o código e apresentará seu projeto final.</p>
-    <div class="hero-actions"><button onclick="showPage('modules')">Continuar meus estudos</button><button class="secondary" onclick="showPage('lab')">Abrir laboratório</button><button id="lvc-google-login" class="secondary" type="button" style="border:1px solid #dbe7ec;background:#fff;color:#1b2c3b;font-weight:700">Entrar / conectar com Google</button><button id="lvc-google-logout" class="secondary" type="button" style="display:none;border:1px solid #dbe7ec;background:#fff;color:#1b2c3b;font-weight:700">Sair da conta</button></div>
+    <div class="hero-actions"><button onclick="showPage('modules')">Continuar meus estudos</button><button class="secondary" onclick="showPage('lab')">Abrir laboratório</button><button id="lvc-google-login" class="secondary" type="button" style="border:1px solid #dbe7ec;background:#fff;color:#1b2c3b;font-weight:700">Entrar / conectar com Google</button><button id="lvc-google-logout" class="secondary" type="button" style="display:inline-flex;border:1px solid #dbe7ec;background:#fff;color:#1b2c3b;font-weight:700">Sair da conta</button></div>
   </div>
   <div class="stats">
     <div class="stat"><b id="statHours">0h</b><small>Horas concluídas</small></div>
@@ -475,10 +475,10 @@ function addGoogleLoginButton(){
    const {data,error}=await client.auth.getSession();
    if(error)throw error;
    const active=!!data.session;
-   if(logout){logout.style.display=active?'inline-flex':'none';logout.disabled=false;logout.textContent='Sair da conta';}
+   if(logout){logout.style.display='inline-flex';logout.disabled=false;logout.textContent='Sair da conta';}
    if(btn){btn.textContent=active?'Conta conectada':'Entrar / conectar com Google';btn.disabled=active;}
   }catch(_){
-   if(logout)logout.style.display='none';
+   if(logout)logout.style.display='inline-flex';
   }
  };
  refreshAuthButtons();
