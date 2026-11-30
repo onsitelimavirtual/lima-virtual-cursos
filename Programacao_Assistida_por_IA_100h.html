@@ -157,7 +157,7 @@ button:active{transform:translateY(1px)}
     <h2>Programação Assistida por IA</h2>
     <div class="hero-subtitle">Da ideia ao aplicativo funcional.</div>
     <p>Aprenda lógica, programação web e desenvolvimento assistido por inteligência artificial. Ao longo do curso, você construirá um aplicativo autoral, compreenderá o código e apresentará seu projeto final.</p>
-    <div class="hero-actions"><button onclick="showPage('modules')">Continuar meus estudos</button><button class="secondary" onclick="showPage('lab')">Abrir laboratório</button></div>
+    <div class="hero-actions"><button onclick="showPage('modules')">Continuar meus estudos</button><button class="secondary" onclick="showPage('lab')">Abrir laboratório</button><button id="lvc-google-login" class="secondary" type="button" style="border:1px solid #dbe7ec;background:#fff;color:#1b2c3b;font-weight:700">Entrar / conectar com Google</button></div>
   </div>
   <div class="stats">
     <div class="stat"><b id="statHours">0h</b><small>Horas concluídas</small></div>
@@ -416,8 +416,46 @@ load();document.getElementById("welcome").textContent=state.name?("Olá, "+state
  function status(t,show=true){notice.textContent=t;notice.style.display=show?'block':'none';clearTimeout(timer);if(show)timer=setTimeout(()=>notice.style.display='none',6500);}
  function pct(){try{const tasks=(modules.filter(m=>moduleDone(m.n)).length)+(lab.filter((x,i)=>state.labDone[i]).length);return readiness().ok?100:Math.min(99,Math.round(tasks/17*100));}catch(e){return 0;}}
  const originalPersist=persist;persist=function(){const ok=originalPersist();if(ok){try{localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));clearTimeout(syncTimer);syncTimer=setTimeout(()=>LVCPlatform.saveProgress(COURSE,state,pct()).then(()=>status('Progresso sincronizado com sua conta.')).catch(e=>status('Salvo neste dispositivo; sincronização pendente: '+(e.message||'matrícula ativa necessária'))),1100);}catch(e){status('Progresso salvo localmente.');}}return ok;};
- async function init(){try{await LVCPlatform.showCourseGuard(COURSE);addGoogleLoginButton();const user=await LVCPlatform.getUser();if(!user){status('Você está estudando sem sessão autenticada. O progresso permanece local até entrar no portal.',true);return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas matrícula ainda pendente. O curso continua disponível nesta transição; progresso remoto será ativado após a liberação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
-function addGoogleLoginButton(){const dialog=document.getElementById('lvc-access-block');if(!dialog||document.getElementById('lvc-google-login'))return;const panel=dialog.firstElementChild;if(!panel)return;const btn=document.createElement('button');btn.id='lvc-google-login';btn.type='button';btn.textContent='Entrar com Google';btn.setAttribute('aria-label','Entrar no curso com sua conta Google');btn.style.cssText='display:block;width:100%;margin:0 0 12px;padding:13px 16px;border:0;border-radius:12px;background:#fff;color:#1b2c3b;font:700 15px system-ui;cursor:pointer;';btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='Conectando ao Google…';try{const c=LVCPlatform.getClient();const {error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(e){btn.disabled=false;btn.textContent='Entrar com Google';status('Não foi possível iniciar o login Google: '+(e.message||'verifique a configuração OAuth.'));}});const anchor=panel.querySelector('a');if(anchor)panel.insertBefore(btn,anchor);else panel.appendChild(btn);}
+ let demoMode=false;
+const realShowPage=showPage;
+showPage=function(page){
+ if(demoMode&&!['home','modules','help'].includes(page)){status('Este recurso está disponível na versão completa, após a validação da licença.');page='home';}
+ realShowPage(page);
+};
+const realRenderModuleCards=renderModuleCards;
+renderModuleCards=function(target){
+ if(!demoMode){realRenderModuleCards(target);return;}
+ const m=modules[0];
+ document.getElementById(target).innerHTML='<div class="callout warning" style="grid-column:1/-1"><b>Demonstração gratuita</b><br>Somente o Módulo 1 está liberado. A demonstração permite conhecer a estrutura e os recursos básicos; os demais módulos, laboratório e ferramentas avançadas exigem licença válida.</div>'+[m].map(x=>'<article class="module-card"><div class="module-top"><span class="module-num">MÓDULO 1 · DEMO</span><span class="tag">'+x.h+'h</span></div><h3>'+escapeHTML(x.t)+'</h3><p>'+escapeHTML(x.e)+'</p><div class="bottom"><span class="small muted">Prévia de conteúdo</span><button class="secondary" type="button" data-study-module="1">Conhecer módulo</button></div></article>').join('');
+};
+const realOpenLesson=openLesson;
+openLesson=function(n){if(demoMode&&Number(n)!==1){status('Na demonstração, apenas o Módulo 1 está liberado.');return;}realOpenLesson(n);if(demoMode){document.querySelectorAll('[data-learning-tab="practice"]').forEach(b=>b.classList.add('hidden'));document.querySelectorAll('#lessonPanel button[onclick*="toggleModule"],#lessonPanel button[data-complete-module]').forEach(b=>b.classList.add('hidden'));}};
+const realToggleModule=toggleModule;
+toggleModule=function(n){if(demoMode){status('A conclusão de módulos e o registro de progresso fazem parte da versão licenciada.');return;}realToggleModule(n);};
+function enableDemoMode(){
+ demoMode=true;
+ document.querySelectorAll('.navbtn[data-page]').forEach(b=>{if(!['home','modules','help'].includes(b.dataset.page)){b.style.display='none';b.setAttribute('aria-hidden','true');}});
+ const banner=document.createElement('div');banner.id='lvc-demo-banner';banner.style.cssText='position:sticky;top:0;z-index:8000;padding:12px 18px;text-align:center;background:#fff3d5;border-bottom:1px solid #e3c77b;color:#5e4515;font:600 13px/1.5 system-ui';
+ banner.innerHTML='<b>DEMONSTRAÇÃO GRATUITA</b> · 1 módulo liberado · recursos básicos <a href="https://pay.kiwify.com.br/xSn8xG2" style="display:inline-block;margin-left:10px;padding:7px 12px;border-radius:9px;background:#102b45;color:#fff;text-decoration:none;font-weight:800">Adquirir licença</a>';
+ document.body.insertBefore(banner,document.body.firstChild);
+ renderModuleCards('homeModules');renderModules();
+};
+async function init(){try{addGoogleLoginButton();let validLicense=false;try{validLicense=await LVCPlatform.canAccess(COURSE);}catch(_){validLicense=false;}if(!validLicense){enableDemoMode();status('Modo demonstração: módulo 1 e funções básicas liberados.');return;}await LVCPlatform.showCourseGuard(COURSE);const user=await LVCPlatform.getUser();if(!user){enableDemoMode();status('Modo demonstração: entre com a conta vinculada à licença para liberar o curso completo.');return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas matrícula ainda pendente. O curso continua disponível nesta transição; progresso remoto será ativado após a liberação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
+function addGoogleLoginButton(){
+ const btn=document.getElementById('lvc-google-login');
+ if(!btn)return;
+ if(btn.dataset.lvcBound==='1')return;
+ btn.dataset.lvcBound='1';
+ btn.addEventListener('click',async()=>{
+  btn.disabled=true;btn.textContent='Conectando ao Google…';
+  try{
+   const c=LVCPlatform.getClient();
+   const {error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://onsitelimavirtual.github.io/lima-virtual-cursos/cursos/Programacao_Assistida_por_IA_100h.html',queryParams:{prompt:'select_account'}}});
+   if(error)throw error;
+  }catch(e){btn.disabled=false;btn.textContent='Entrar / conectar com Google';status('Não foi possível iniciar o login Google: '+(e.message||'verifique a configuração OAuth.'),true);}
+ });
+ try{LVCPlatform.getUser().then(user=>{if(user){btn.textContent='Conta conectada';btn.disabled=true;}}).catch(()=>{});}catch(e){}
+}
  // The existing preview remains intact. Official issuance is a separate reviewed request.
  const oldRenderCertificate=renderCertificate;renderCertificate=function(){oldRenderCertificate();const box=document.getElementById('certificatePreview');if(!box||box.classList.contains('hidden'))return;let b=document.getElementById('lvcOfficialCertRequest');if(!b){b=document.createElement('button');b.id='lvcOfficialCertRequest';b.className='btn';b.type='button';b.textContent='Solicitar emissão oficial';box.appendChild(b);const m=document.createElement('p');m.id='lvcOfficialCertStatus';m.setAttribute('role','status');m.className='muted small';box.appendChild(m);b.addEventListener('click',async()=>{try{const user=await LVCPlatform.getUser();if(!user)throw Error('Entre no portal e use a mesma conta do curso.');const name=document.getElementById('certName').value.trim()||state.name;if(!name)throw Error('Informe seu nome completo.');m.textContent='Enviando solicitação...';await LVCPlatform.saveProgress(COURSE,state,pct());const r=await LVCPlatform.requestCertificate(COURSE,name);m.textContent='Solicitação registrada para análise pedagógica. Protocolo: '+r.id+'. A emissão depende de validação administrativa.';b.disabled=true;}catch(e){m.textContent='Não foi possível solicitar: '+(e.message||'verifique matrícula e progresso sincronizado.');}});}};
  init();
