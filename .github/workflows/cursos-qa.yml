@@ -27,13 +27,13 @@ jobs:
           function assert(ok, message) { console.log((ok ? 'PASS ' : 'FAIL ') + message); if (!ok) failed = true; }
           for (const file of files) {
             const html = fs.readFileSync(file, 'utf8');
-            const open = (html.match(/<script\\b/gi) || []).length;
-            const close = (html.match(/<\\/script>/gi) || []).length;
+            const open = (html.match(/<script\b/gi) || []).length;
+            const close = (html.match(/<\/script>/gi) || []).length;
             assert(open === close, file + ': tags script balanceadas');
-            const matches = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+            const matches = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
             let inlineCount = 0;
             for (const m of matches) {
-              if (/\\bsrc\\s*=/.test(m[1]) || /application\\/(ld\\+json|json)/i.test(m[1])) continue;
+              if (/\bsrc\s*=/.test(m[1]) || /application\/(ld\+json|json)/i.test(m[1])) continue;
               const code = m[2].trim();
               if (!code) continue;
               const tmp = path.join('/tmp', 'lvc-' + inlineCount++ + '.js');
@@ -41,23 +41,23 @@ jobs:
               const result = cp.spawnSync(process.execPath, ['--check', tmp], { encoding: 'utf8' });
               assert(result.status === 0, file + ': sintaxe JS inline ' + tmp + (result.stderr ? ' — ' + result.stderr.trim() : ''));
             }
-            for (const m of html.matchAll(/<(?:script|link)\\b[^>]*(?:src|href)=["']([^"'?#]+)(?:\\?[^"']*)?["'][^>]*>/gi)) {
+            for (const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"'?#]+)(?:\?[^"']*)?["'][^>]*>/gi)) {
               const url = m[1];
-              if (/^(https?:)?\\/\\//i.test(url) || url.startsWith('data:') || url.startsWith('#')) continue;
+              if (/^(https?:)?\/\//i.test(url) || url.startsWith('data:') || url.startsWith('#')) continue;
               const local = path.normalize(path.join(path.dirname(file), url));
               assert(fs.existsSync(local), file + ': recurso local encontrado ' + local);
             }
           }
           const ia = fs.readFileSync(files[1], 'utf8');
           const prog = fs.readFileSync(files[2], 'utf8');
-          const iaMods = [...ia.matchAll(/\\{title:'([^']+)',hours:(\\d+)/g)];
+          const iaMods = [...ia.matchAll(/\{title:'([^']+)',hours:(\d+)/g)];
           const progModBlock = prog.slice(prog.indexOf('const modules='), prog.indexOf('];', prog.indexOf('const modules=')));
-          const progMods = [...progModBlock.matchAll(/"n":(\\d+),"t":"([^"]+)","h":(\\d+)/g)];
+          const progMods = [...progModBlock.matchAll(/"n":(\d+),"t":"([^"]+)","h":(\d+)/g)];
           assert(iaMods.length === 8 && iaMods.reduce((n,m)=>n+Number(m[2]),0) === 80, 'IA Estendida: 8 módulos / 80h');
           assert(progMods.length === 10 && progMods.reduce((n,m)=>n+Number(m[3]),0) === 100, 'Programação Assistida: 10 módulos / 100h');
           assert(ia.includes('curriculum.forEach((module,index)=>{module.lessons.push(...expandedLessons[index]);'), 'IA Estendida: expansão didática de todos os módulos');
           const qStart = prog.indexOf('const quizBank=['), qEnd = prog.indexOf('function renderQuiz', qStart);
-          const questions = (prog.slice(qStart,qEnd).match(/^\\s*\\["/gm) || []).length;
+          const questions = (prog.slice(qStart,qEnd).match(/^\s*\["/gm) || []).length;
           assert(questions === 32, 'Programação Assistida: banco com 32 questões (' + questions + ')');
           assert(prog.includes("LVCPlatform.requestCertificate('programacao-assistida-ia',fullName)"), 'Programação Assistida: solicitação de certificado no backend');
           assert(prog.includes('../lvc-certificado-premium.js'), 'Programação Assistida: renderizador premium comum');
