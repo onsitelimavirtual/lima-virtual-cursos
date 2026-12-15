@@ -406,7 +406,44 @@ function readiness(){
  return {allModules,allLab,quiz,fields,rubric,qa,ok:allModules&&allLab&&quiz&&fields&&rubric&&qa};
 }
 function updateCertificate(){const r=readiness(),el=document.getElementById("certificateStatus");if(el){const missing=[];if(!r.allModules)missing.push("módulos");if(!r.allLab)missing.push("laboratório");if(!r.quiz)missing.push("avaliação ≥70%");if(!r.fields)missing.push("portfólio completo");if(!r.rubric)missing.push("rubrica ≥14/20");if(!r.qa)missing.push("QA de release");el.textContent=r.ok?"Requisitos locais de conclusão atendidos. A prévia ainda depende de validação institucional.":"Pendências: "+missing.join(", ")+ ".";}}
-function renderCertificate(){let r=readiness();if(!r.ok){updateCertificate();alert("A prévia exige módulos e laboratório concluídos, avaliação ≥70%, portfólio preenchido, rubrica ≥14/20 e checklist QA completo.");return;}let n=document.getElementById("certName").value.trim()||state.name||"Nome do estudante";let box=document.getElementById("certificatePreview");box.classList.remove("hidden");box.innerHTML=`<div class="certificate"><div class="cert-inner"><div class="cert-subtitle">CERTIFICADO DE PARTICIPAÇÃO E APROVEITAMENTO</div><h2>Programação Assistida por Inteligência Artificial</h2><p><i>Da ideia ao aplicativo funcional — Formação Profissional</i></p><p>Certificamos, para fins de prévia de conclusão do percurso de aprendizagem, que</p><div class="name">${escapeHTML(n)}</div><p>concluiu com aproveitamento o percurso formativo de <b>100 horas</b>, incluindo laboratório técnico autoral de 20 horas, atividades práticas, avaliações e projeto final.</p><h3>PRINCIPAIS CONTEÚDOS ABORDADOS</h3><p>Fundamentos de programação, lógica computacional, engenharia de prompts, desenvolvimento web, JavaScript, dados, segurança digital, testes e projeto aplicado.</p><p><b>Projeto final:</b> ${escapeHTML(state.project.projectName||"Aplicativo autoral")}</p><div class="cert-stamp">PRÉVIA DE<br>CONCLUSÃO</div><div class="cert-foot">Nailson Rodrigues de Lima · Autor / Proponente<br>Prévia local para fins de acompanhamento. A certificação oficial depende da validação e emissão pela instituição ofertante.</div></div></div>`;}
+async function renderCertificate(){
+ const readinessState=readiness();
+ const box=document.getElementById("certificatePreview");
+ const status=document.getElementById("certificateStatus");
+ if(!readinessState.ok){updateCertificate();alert("A solicitação exige módulos e laboratório concluídos, avaliação ≥70%, portfólio preenchido, rubrica ≥14/20 e checklist QA completo.");return;}
+ const fullName=(document.getElementById("certName").value.trim()||state.name||"").trim();
+ if(fullName.length<5){alert("Informe seu nome completo para solicitar o certificado.");return;}
+ if(!window.LVCPlatform){status.textContent="Serviço de certificação indisponível. Tente novamente mais tarde.";return;}
+ status.textContent="Conferindo matrícula e sincronizando a conclusão com o servidor…";
+ try{
+  await LVCPlatform.saveProgress(COURSE,state,100);
+  const request=await LVCPlatform.requestCertificate(COURSE,fullName);
+  const issued=await LVCPlatform.getMyCertificate(COURSE);
+  box.classList.remove("hidden");
+  if(issued){
+   const rendered=window.LVC_CERTIFICATE_RENDER(issued);
+   box.innerHTML='<div class="certificate-premium"><img alt="'+escapeHTML(rendered.alt)+'" style="display:block;width:100%;height:auto;border:1px solid #c9a45f" src="'+rendered.canvas.toDataURL("image/png")+'"><p><a href="'+escapeHTML(rendered.url)+'" target="_blank" rel="noopener">Verificar autenticidade do certificado</a></p><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></div>';
+   status.textContent="Certificado emitido e validado pelo servidor.";
+  }else{
+   status.textContent=request?.status==="pending"?"Solicitação registrada. O certificado aguarda análise e aprovação administrativa.":"Solicitação processada. Atualize a situação para consultar a emissão.";
+   box.innerHTML='<div class="callout"><b>Solicitação registrada no sistema institucional.</b><p>O certificado somente será disponibilizado após conferência e emissão administrativa. Esta tela não gera certificado oficial localmente.</p><button type="button" onclick="refreshCertificateStatus()">Atualizar situação</button></div>';
+  }
+ }catch(error){
+  const msg=String(error?.message||error);
+  status.textContent=msg.includes("active_enrollment_required")?"Não foi localizada matrícula ativa para este curso. Entre em contato com o suporte para validar sua inscrição.":msg.includes("authentication_required")?"Entre na sua conta para solicitar o certificado.":"Não foi possível registrar a solicitação: "+msg;
+  box.classList.remove("hidden");box.innerHTML='<div class="callout warning">'+escapeHTML(status.textContent)+'</div>';
+ }
+}
+async function refreshCertificateStatus(){
+ const box=document.getElementById("certificatePreview"),status=document.getElementById("certificateStatus");
+ try{
+  const issued=await LVCPlatform.getMyCertificate(COURSE);
+  if(!issued){const req=await LVCPlatform.getCertificateRequest(COURSE);status.textContent=req?.status==="pending"?"Sua solicitação permanece em análise.":"Ainda não há certificado emitido para esta conta.";return;}
+  const rendered=window.LVC_CERTIFICATE_RENDER(issued);box.classList.remove("hidden");
+  box.innerHTML='<div class="certificate-premium"><img alt="'+escapeHTML(rendered.alt)+'" style="display:block;width:100%;height:auto;border:1px solid #c9a45f" src="'+rendered.canvas.toDataURL("image/png")+'"><p><a href="'+escapeHTML(rendered.url)+'" target="_blank" rel="noopener">Verificar autenticidade do certificado</a></p><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></div>';
+  status.textContent="Certificado emitido e validado pelo servidor.";
+ }catch(error){status.textContent="Não foi possível consultar o certificado: "+String(error?.message||error);}
+}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function resetData(){if(confirm("Apagar todo o progresso e os dados deste curso salvos neste navegador?")){localStorage.removeItem(KEY);location.reload();}}
 load();document.getElementById("welcome").textContent=state.name?("Olá, "+state.name):"Área do estudante";renderModuleCards("homeModules");renderModules();renderLab();renderQuiz();loadProject();updateStats();
@@ -415,7 +452,7 @@ load();document.getElementById("welcome").textContent=state.name?("Olá, "+state
 <div id="lvcSyncStatus" aria-live="polite" style="position:fixed;bottom:14px;left:14px;z-index:5000;max-width:min(92vw,430px);padding:9px 13px;border-radius:12px;background:#102b45;color:#eaf4fb;font:12px/1.45 system-ui;box-shadow:0 8px 24px #0002;display:none"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../lvc-config.js"></script>
-<script src="../lvc-platform.js"></script>
+<script src="../lvc-platform.js"></script>\n<script src="../qr-local.js"></script>\n<script src="../lvc-certificado-premium.js"></script>
 <script>
 (function(){'use strict';
  const COURSE='programacao-assistida-ia',notice=document.getElementById('lvcSyncStatus');let timer,syncTimer;
