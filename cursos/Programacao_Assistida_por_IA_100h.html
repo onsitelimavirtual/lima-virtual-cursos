@@ -310,10 +310,16 @@ function renderLearningPanel(n,tab){
  const tabs=[["lesson","Aula guiada"],["method","Como aprender"],["flash","Flashcards"],["map","Mapa mental"],["practice","Prática e QA"]];
  const tabHTML=tabs.map(([id,label])=>`<button type="button" class="${tab===id?"active":""}" data-learning-tab="${id}">${label}</button>`).join("");
  const paragraphs=String(m.lesson||"").split(/\n\s*\n/).filter(Boolean);
+ const studyPlan=m.n===10?[
+  ["Estudo orientado",4],["Construção e experimentação",8],["Projeto, integração e documentação",6],["Banca, avaliação e reflexão",2]
+ ]:[
+  ["Estudo orientado",Math.round(m.h*.3*10)/10],["Exercícios e práticas",Math.round(m.h*.4*10)/10],["Aplicação e mini-entrega",Math.round(m.h*.2*10)/10],["Avaliação e reflexão",Math.round(m.h*.1*10)/10]
+ ];
  let body="";
  if(tab==="lesson"){
   body=`<div class="learning-copy">
   <div class="learning-grid"><div class="learning-card"><b>Objetivo de aprendizagem</b>${escapeHTML(m.e)}</div><div class="learning-card"><b>Roteiro de estudo</b>Leia, faça uma tentativa sem consultar, compare com o exemplo e registre o que mudou em sua compreensão.</div></div>
+  <div class="learning-card"><b>Distribuição da carga horária — ${m.h}h</b><ul>${studyPlan.map(([label,h])=>`<li>${label}: <strong>${h}h</strong></li>`).join("")}</ul><small>Planejamento pedagógico sugerido. O registro de progresso não comprova, isoladamente, tempo efetivo de estudo.</small></div>
   <h3>Construindo a compreensão</h3>${paragraphs.map((x,i)=>`<p>${escapeHTML(x)}</p>`).join("")}
   <div class="learning-callout"><b>Exemplo aplicado</b><p>${escapeHTML(m.example||"Conecte o conceito a uma situação concreta do seu projeto.")}</p></div>
   <h3>Conceitos essenciais</h3><div class="learning-grid">${m.topics.map((x,i)=>`<div class="learning-card"><b>Ideia ${i+1}</b>${escapeHTML(x)}</div>`).join("")}</div>
