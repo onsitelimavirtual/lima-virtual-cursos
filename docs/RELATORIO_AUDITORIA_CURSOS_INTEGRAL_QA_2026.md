@@ -150,3 +150,4 @@ A branch contém evolução concreta de conteúdo, avaliação e certificação,
 - `12fca18` / `88d710b` — ampliação e correção do banco de questões da Programação Assistida.
 - `6d2bfec` — workflow de QA estático.
 - `ce40bb2` — folha de estilos premium ausente.
+- `182c3d9` — correção das expressões regulares do workflow de QA.
