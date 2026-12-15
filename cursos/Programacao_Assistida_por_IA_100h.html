@@ -416,9 +416,9 @@ async function renderCertificate(){
  if(!window.LVCPlatform){status.textContent="Serviço de certificação indisponível. Tente novamente mais tarde.";return;}
  status.textContent="Conferindo matrícula e sincronizando a conclusão com o servidor…";
  try{
-  await LVCPlatform.saveProgress(COURSE,state,100);
-  const request=await LVCPlatform.requestCertificate(COURSE,fullName);
-  const issued=await LVCPlatform.getMyCertificate(COURSE);
+  await LVCPlatform.saveProgress('programacao-assistida-ia',state,100);
+  const request=await LVCPlatform.requestCertificate('programacao-assistida-ia',fullName);
+  const issued=await LVCPlatform.getMyCertificate('programacao-assistida-ia');
   box.classList.remove("hidden");
   if(issued){
    const rendered=window.LVC_CERTIFICATE_RENDER(issued);
@@ -437,8 +437,8 @@ async function renderCertificate(){
 async function refreshCertificateStatus(){
  const box=document.getElementById("certificatePreview"),status=document.getElementById("certificateStatus");
  try{
-  const issued=await LVCPlatform.getMyCertificate(COURSE);
-  if(!issued){const req=await LVCPlatform.getCertificateRequest(COURSE);status.textContent=req?.status==="pending"?"Sua solicitação permanece em análise.":"Ainda não há certificado emitido para esta conta.";return;}
+  const issued=await LVCPlatform.getMyCertificate('programacao-assistida-ia');
+  if(!issued){const req=await LVCPlatform.getCertificateRequest('programacao-assistida-ia');status.textContent=req?.status==="pending"?"Sua solicitação permanece em análise.":"Ainda não há certificado emitido para esta conta.";return;}
   const rendered=window.LVC_CERTIFICATE_RENDER(issued);box.classList.remove("hidden");
   box.innerHTML='<div class="certificate-premium"><img alt="'+escapeHTML(rendered.alt)+'" style="display:block;width:100%;height:auto;border:1px solid #c9a45f" src="'+rendered.canvas.toDataURL("image/png")+'"><p><a href="'+escapeHTML(rendered.url)+'" target="_blank" rel="noopener">Verificar autenticidade do certificado</a></p><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></div>';
   status.textContent="Certificado emitido e validado pelo servidor.";
