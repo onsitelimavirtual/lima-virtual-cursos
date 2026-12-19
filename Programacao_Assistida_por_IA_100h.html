@@ -298,6 +298,10 @@ function openLesson(n){
  try{
   n=Number(n);if(!Number.isInteger(n)||n<1||n>modules.length)throw new Error("Módulo inválido: "+n);
   activeLesson=n;activeLessonTab="lesson";flashIndex=0;flashRevealed=false;
+  // O painel de aula fica dentro de #page-modules. Ao clicar em Estudar na visão geral,
+  // primeiro navegue para a Trilha de estudos; caso contrário, o painel é preenchido
+  // dentro de uma seção ainda oculta e parece que o botão não funcionou.
+  showPage("modules");
   const panel=document.getElementById("lessonPanel");if(!panel)throw new Error("Painel da aula não existe.");
   panel.classList.remove("hidden");renderLearningPanel(n,"lesson");
   panel.scrollIntoView({behavior:"smooth",block:"start"});
